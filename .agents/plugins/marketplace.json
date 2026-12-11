@@ -1,0 +1,22 @@
+{
+  "name": "shiplab",
+  "interface": {
+    "displayName": "Shiplab"
+  },
+  "plugins": [
+    {
+      "name": "shiplab",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/shiplab-eng/shiplab-plugin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "homepage": "https://github.com/shiplab-eng/shiplab-plugin"
+    }
+  ]
+}

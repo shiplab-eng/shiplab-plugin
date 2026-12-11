@@ -2,7 +2,20 @@
   "mcpServers": {
     "shiplab": {
       "type": "http",
-      "url": "https://mcp.shiplab.com/mcp"
+      "url": "https://mcp.shiplab.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.shiplab.com/authorize",
+            "tokenUrl": "https://mcp.shiplab.com/token",
+            "registrationUrl": "https://mcp.shiplab.com/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

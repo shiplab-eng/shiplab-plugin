@@ -1,0 +1,43 @@
+{
+  "name": "shiplab",
+  "version": "1.1.0",
+  "description": "Access and analyze Shiplab shipping invoices and charges from Codex.",
+  "author": {
+    "name": "Shiplab",
+    "email": "info@shiplab.com",
+    "url": "https://www.shiplab.com"
+  },
+  "homepage": "https://github.com/shiplab-eng/shiplab-plugin",
+  "repository": "https://github.com/shiplab-eng/shiplab-plugin",
+  "keywords": ["shipping", "invoices", "parcel", "logistics", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Shiplab",
+    "shortDescription": "Invoice and charge exports",
+    "longDescription": "Connect Codex to Shiplab's remote MCP server to export shipping invoices and charges as CSV, list carrier connectors, and help analyze parcel cost data. Large datasets stay out of chat context via async exports. Access is limited to the authenticated Shiplab organization.",
+    "developerName": "Shiplab",
+    "category": "Productivity",
+    "capabilities": [
+      "Export invoices",
+      "Export charges",
+      "List connectors"
+    ],
+    "websiteURL": "https://www.shiplab.com/mcp/",
+    "supportURL": "https://www.shiplab.com/",
+    "privacyPolicyURL": "https://www.shiplab.com/privacy-policy/",
+    "termsOfServiceURL": "https://www.shiplab.com/terms-and-conditions/",
+    "defaultPrompt": [
+      "Show me my invoices for last month",
+      "How much did we spend on FedEx this quarter?",
+      "Which carriers are connected to my account?"
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/shiplab/SKILL.md"
+    }
+  }
+}

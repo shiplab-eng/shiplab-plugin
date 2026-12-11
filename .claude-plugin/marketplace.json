@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "shiplab",
-      "description": "Access and analyze your Shiplab shipping invoices and charges directly from Claude.",
+      "description": "Access and analyze your Shiplab shipping invoices and charges.",
       "source": {
         "source": "url",
         "url": "https://github.com/shiplab-eng/shiplab-plugin.git",

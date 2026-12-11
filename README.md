@@ -1,6 +1,8 @@
-# Shiplab Plugin for Claude
+# Shiplab Plugin
 
-Access and analyze your Shiplab shipping invoices and charges directly from Claude.
+Access and analyze Shiplab shipping invoices and charges from Claude or Codex.
+
+Both integrations share one Agent Skill (`skills/shiplab`) and the same remote MCP server (`https://mcp.shiplab.com/mcp`).
 
 ## What it does
 
@@ -9,32 +11,33 @@ Access and analyze your Shiplab shipping invoices and charges directly from Clau
 - Get analytical insights on shipping costs
 - Works with UPS, FedEx, DHL, and any carrier connected to Shiplab
 
-## Setup
+## Authentication
 
-### 1. Set your API key
+Hosted Claude and ChatGPT/Codex Connect flows use Shiplab OAuth. Sign in when the client prompts you.
 
-Before using the plugin, set your Shiplab API key as an environment variable:
+For local MCP clients that do not run OAuth (for example some Cursor setups), send your Shiplab API token as `Authorization: Bearer <token>` to the MCP endpoint. See [Shiplab MCP docs](https://api.shiplab.com/llms.txt).
 
-```bash
-export SHIPLAB_API_KEY=your_api_key_here
-```
+## Install for Claude
 
-Or add it to your shell profile (`~/.zshrc` or `~/.bashrc`) to make it permanent.
-
-### 2. Install the plugin
+Claude Code or Claude Cowork:
 
 ```bash
-claude plugin install https://github.com/your-org/shiplab-plugin
+claude plugin install https://github.com/shiplab-eng/shiplab-plugin
 ```
 
-### 3. Start using it
+## Install for Codex
 
-Just ask Claude naturally:
+Register this repository as a Codex plugin marketplace, then install `shiplab` from that source:
 
-- "Show me my invoices for last month"
-- "How much did we spend on FedEx this quarter?"
-- "Download all UPS charges for January 2026"
-- "Which carriers are connected to my account?"
+```bash
+codex plugin marketplace add shiplab-eng/shiplab-plugin
+```
+
+In the ChatGPT desktop app, open the Plugins Directory, select the Shiplab marketplace, and install the plugin. Complete OAuth when prompted.
+
+The Codex marketplace catalog lives at `.agents/plugins/marketplace.json`. Packaging details are in the [OpenAI plugin docs](https://developers.openai.com/plugins/build/plugins).
+
+Authenticated end-to-end install was not verified in Claude Code or Codex in every environment; the manifests follow the current Claude and Codex packaging docs, and the MCP host advertises OAuth discovery.
 
 ## Example prompts
 
@@ -51,8 +54,15 @@ List my active connections
 
 **Charges:** per-shipment charges, tracking numbers, service types, charge descriptions, origin/destination addresses
 
+## Validate locally
+
+```bash
+python3 scripts/validate.py
+```
+
+Checks JSON manifests, Agent Skills frontmatter, referenced paths, and the shared MCP auth block.
+
 ## Requirements
 
-- Claude Code or Claude Cowork
-- Shiplab account with API access
-- `SHIPLAB_API_KEY` environment variable set
+- Claude Code / Claude Cowork, or Codex / ChatGPT with plugin support
+- Shiplab account with access to the organization MCP tools
