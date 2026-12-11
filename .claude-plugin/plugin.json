@@ -1,11 +1,11 @@
 {
   "name": "shiplab",
-  "description": "Access and analyze your Shiplab shipping invoices and charges directly from Claude.",
-  "version": "1.0.0",
+  "description": "Access and analyze your Shiplab shipping invoices and charges.",
+  "version": "1.1.0",
   "author": {
     "name": "Shiplab",
-    "url": "https://shiplab.com"
+    "url": "https://www.shiplab.com"
   },
-  "homepage": "https://github.com/your-org/shiplab-plugin",
-  "repository": "https://github.com/your-org/shiplab-plugin"
+  "homepage": "https://github.com/shiplab-eng/shiplab-plugin",
+  "repository": "https://github.com/shiplab-eng/shiplab-plugin"
 }
